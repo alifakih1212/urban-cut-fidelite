@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Cut - Fidélité</title>
+  <style>
+    :root {
+      --bg-color: #121212;
+      --card-bg: #1e1e1e;
+      --accent-gold: #c5a059;
+      --accent-gold-hover: #b38f48;
+      --text-main: #f5f5f5;
+      --text-muted: #b0b0b0;
+      --border-color: #333333;
+      --success-bg: rgba(46, 125, 50, 0.22);
+      --success-border: #4caf50;
+      --success-text: #a5d6a7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      text-align: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .logo {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      margin-top: 4px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 13px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-gold);
+      color: #000;
+      border-color: var(--accent-gold);
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      background-color: #2a2a2a;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-size: 1.05rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background-color: var(--accent-gold);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-gold-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      background-color: #282828;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      padding: 12px;
+      background-color: #262626;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-btn.selected {
+      background-color: rgba(197, 160, 89, 0.2);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .custom-goal-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .custom-goal-row input {
+      flex: 1;
+      padding: 12px;
+      font-size: 1rem;
+    }
+
+    .custom-goal-row .btn {
+      width: auto;
+      padding: 12px 18px;
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .stamp {
+      aspect-ratio: 1;
+      border: 2px dashed var(--border-color);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stamp.active {
+      border-style: solid;
+      border-color: var(--accent-gold);
+      background-color: rgba(197, 160, 89, 0.18);
+      color: var(--accent-gold);
+    }
+
+    .stamp.active::after {
+      content: '✂';
+      font-size: 0.85rem;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .stamp.gift-stamp {
+      border-style: solid;
+      border-color: var(--accent-gold);
+    }
+
+    .stamp.gift-ready {
+      background-color: var(--accent-gold);
+      color: #000;
+      border-color: var(--accent-gold);
+    }
+
+    .customer-info {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .customer-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .customer-phone {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .status-text {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+
+    .reward-banner {
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .helper-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .helper-text {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .section-box {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--accent-gold);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">Urban Cut</div>
+      <div class="subtitle" id="header-subtitle">5 visites = 1 cadeau</div>
+    </header>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tab-client" onclick="switchTab('client')">Client</button>
+      <button class="tab-btn" id="tab-admin" onclick="switchTab('admin')">Salon (PIN)</button>
+    </div>
+
+    <!-- ESPACE CLIENT SIMPLIFIÉ -->
+    <div id="client-section" class="card">
+      <div id="client-start">
+        <div class="form-group">
+          <label for="search-phone">Votre numéro de téléphone</label>
+          <input type="tel" id="search-phone" placeholder="Ex : 0612345678">
+        </div>
+        <button class="btn" onclick="searchCustomer()">Voir ma carte</button>
+
+        <div class="helper-box">
+          <div class="helper-text">Première visite chez Urban Cut ?</div>
+          <button class="btn btn-secondary" onclick="showRegisterForm()">Créer ma carte fidélité</button>
+        </div>
+      </div>
+
+      <div id="register-box" class="hidden">
+        <div class="form-group">
+          <label for="reg-phone">Numéro de téléphone</label>
+          <input type="tel" id="reg-phone" placeholder="Ex : 0612345678">
+        </div>
+        <div class="form-group">
+          <label for="reg-name">Prénom et Nom</label>
+          <input type="text" id="reg-name" placeholder="Ex : Karim Benali">
+        </div>
+        <button class="btn" onclick="registerCustomer()">Valider mon inscription</button>
+        <button class="btn btn-secondary" onclick="resetClientView()">Annuler</button>
+      </div>
+
+      <div id="customer-card-view" class="hidden">
+        <div class="customer-info">
+          <div class="customer-name" id="card-name">--</div>
+          <div class="customer-phone" id="card-phone">--</div>
+        </div>
+
+        <div id="reward-msg" class="reward-banner hidden">
+          🎁 Cadeau disponible ! Vous avez atteint l'objectif de visites.
+        </div>
+
+        <div class="status-text" id="card-progress">5 visites restantes pour le cadeau</div>
+
+        <div class="stamps-grid" id="stamps-container"></div>
+
+        <button class="btn btn-secondary" onclick="resetClientView()">Terminer</button>
+      </div>
+    </div>
+
+    <!-- ESPACE SALON -->
+    <div id="admin-section" class="card hidden">
+      <div id="admin-login">
+        <div class="form-group">
+          <label for="admin-pin">Code PIN du salon</label>
+          <input type="password" id="admin-pin" inputmode="numeric" placeholder="Entrez le code PIN">
+        </div>
+        <button class="btn" onclick="verifyPin()">Déverrouiller</button>
+      </div>
+
+      <div id="admin-panel" class="hidden">
+        <div class="form-group">
+          <label for="admin-search-phone">Téléphone du client</label>
+          <input type="tel" id="admin-search-phone" placeholder="Ex : 0612345678">
+        </div>
+        <button class="btn" onclick="adminSearchCustomer()">Rechercher le client</button>
+
+        <div id="admin-customer-details" class="hidden" style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 18px;">
+          <div class="customer-info">
+            <div class="customer-name" id="admin-card-name">--</div>
+            <div class="customer-phone" id="admin-card-visits">Visites : 0</div>
+          </div>
+
+          <div class="admin-actions">
+            <button class="btn" onclick="addVisit()">+ Ajouter 1 visite</button>
+            <button class="btn btn-secondary" onclick="claimReward()">Offrir le cadeau</button>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title" id="goal-label">Objectif cadeau actuel : 5 visites</div>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" id="preset-5" onclick="setRewardGoal(5)">5 visites</button>
+            <button type="button" class="preset-btn" id="preset-10" onclick="setRewardGoal(10)">10 visites</button>
+          </div>
+          <div class="custom-goal-row">
+            <input type="number" id="custom-goal-input" min="1" max="50" placeholder="Autre nombre">
+            <button type="button" class="btn" onclick="applyCustomGoal()">Valider</button>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title">Sauvegarde des clients</div>
+          <button class="btn btn-secondary" onclick="exportBackup()">Exporter la sauvegarde</button>
+          <button class="btn btn-secondary" onclick="triggerImport()">Importer une sauvegarde</button>
+          <input type="file" id="import-file" accept=".json,application/json" class="hidden" onchange="importBackup(event)">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SALON_PIN = '3330';
+    const DB_URL = 'https://urbancut-75ae3-default-rtdb.europe-west1.firebasedatabase.app';
+
+    let rewardGoal = parseInt(localStorage.getItem('urbancut_reward_goal'), 10) || 5;
+    let customers = JSON.parse(localStorage.getItem('urbancut_customers_v2')) || {};
+    let currentCustomerPhone = null;
+
+    async function syncFromCloud() {
+      if (!DB_URL || DB_URL.includes('YOUR-PROJECT-ID')) return;
+      try {
+        const res = await fetch(`${DB_URL}/urbancut.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data) {
+          if (data.customers && typeof data.customers === 'object') {
+            customers = data.customers;
+            localStorage.setItem('urbancut_customers_v2', JSON.stringify(customers));
+          }
+          if (data.rewardGoal) {
+            const g = parseInt(data.rewardGoal, 10);
+            if (!isNaN(g) && g >= 1 && g <= 50) {
+              rewardGoal = g;
+              localStorage.setItem('urbancut_reward_goal', String(rewardGoal));
+            }
+          }
+          updateGoalUI(false);
+        }
+      } catch (e) {}
+    }
+
+    async function saveToCloud() {
+      localStorage.setItem('urbancut_customers_v2', JSON.stringify(customers));
+      localStorage.setItem('urbancut_reward_goal', String(rewardGoal));
+      if (!DB_URL || DB_URL.includes('YOUR-PROJECT-ID')) return;
+      try {
+        await fetch(`${DB_URL}/urbancut.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            rewardGoal: rewardGoal,
+            customers: customers
+          })
+        });
+      } catch (e) {}
+    }
+
+    function updateGoalUI(refreshAdminDetails = true) {
+      document.getElementById('header-subtitle').textContent = `${rewardGoal} visites = 1 cadeau`;
+      document.getElementById('goal-label').textContent = `Objectif cadeau actuel : ${rewardGoal} visites`;
+      document.getElementById('custom-goal-input').value = rewardGoal;
+
+      document.getElementById('preset-5').classList.toggle('selected', rewardGoal === 5);
+      document.getElementById('preset-10').classList.toggle('selected', rewardGoal === 10);
+
+      if (currentCustomerPhone && customers[currentCustomerPhone]) {
+        renderCustomerCard(customers[currentCustomerPhone]);
+        if (refreshAdminDetails && !document.getElementById('admin-customer-details').classList.contains('hidden')) {
+          const customer = customers[currentCustomerPhone];
+          const remaining = Math.max(0, rewardGoal - customer.visits);
+          document.getElementById('admin-card-name').textContent = customer.name;
+          document.getElementById('admin-card-visits').textContent = `Visites : ${customer.visits} — Reste : ${remaining} (sur ${rewardGoal})`;
+        }
+      }
+    }
+
+    async function setRewardGoal(newGoal) {
+      const parsed = parseInt(newGoal, 10);
+      if (isNaN(parsed) || parsed < 1 || parsed > 50) {
+        return alert('Veuillez choisir un nombre entre 1 et 50.');
+      }
+      rewardGoal = parsed;
+      await saveToCloud();
+      updateGoalUI();
+      alert(`Objectif mis à jour : ${rewardGoal} visites pour le cadeau.`);
+    }
+
+    function applyCustomGoal() {
+      const val = document.getElementById('custom-goal-input').value.trim();
+      setRewardGoal(val);
+    }
+
+    async function switchTab(tab) {
+      document.getElementById('tab-client').classList.toggle('active', tab === 'client');
+      document.getElementById('tab-admin').classList.toggle('active', tab === 'admin');
+      document.getElementById('client-section').classList.toggle('hidden', tab !== 'client');
+      document.getElementById('admin-section').classList.toggle('hidden', tab !== 'admin');
+      if (tab === 'admin') {
+        await syncFromCloud();
+      }
+    }
+
+    function showRegisterForm() {
+      const currentPhone = document.getElementById('search-phone').value.trim();
+      document.getElementById('client-start').classList.add('hidden');
+      document.getElementById('customer-card-view').classList.add('hidden');
+      document.getElementById('register-box').classList.remove('hidden');
+      if (currentPhone) {
+        document.getElementById('reg-phone').value = currentPhone;
+      }
+    }
+
+    async function searchCustomer() {
+      const phone = document.getElementById('search-phone').value.trim();
+      if (!phone) {
+        return alert('Veuillez saisir votre numéro de téléphone.');
+      }
+
+      await syncFromCloud();
+
+      if (customers[phone]) {
+        currentCustomerPhone = phone;
+        renderCustomerCard(customers[phone]);
+      } else {
+        document.getElementById('reg-phone').value = phone;
+        showRegisterForm();
+      }
+    }
+
+    async function registerCustomer() {
+      const phone = document.getElementById('reg-phone').value.trim();
+      const name = document.getElementById('reg-name').value.trim();
+
+      if (!phone || !name) {
+        return alert('Veuillez remplir votre numéro et votre nom.');
+      }
+
+      await syncFromCloud();
+
+      customers[phone] = {
+        name: name,
+        phone: phone,
+        visits: 1
+      };
+
+      await saveToCloud();
+      currentCustomerPhone = phone;
+      renderCustomerCard(customers[phone]);
+    }
+
+    function renderCustomerCard(customer) {
+      document.getElementById('client-start').classList.add('hidden');
+      document.getElementById('register-box').classList.add('hidden');
+      document.getElementById('customer-card-view').classList.remove('hidden');
+
+      document.getElementById('card-name').textContent = customer.name;
+      document.getElementById('card-phone').textContent = customer.phone;
+
+      const hasGift = customer.visits >= rewardGoal;
+      const shownVisits = hasGift ? rewardGoal : customer.visits;
+      const remainingVisits = Math.max(0, rewardGoal - shownVisits);
+
+      document.getElementById('reward-msg').classList.toggle('hidden', !hasGift);
+
+      if (hasGift) {
+        document.getElementById('card-progress').textContent = '0 visite restante — Cadeau prêt !';
+      } else if (remainingVisits === 1) {
+        document.getElementById('card-progress').textContent = 'Plus que 1 visite pour le cadeau';
+      } else {
+        document.getElementById('card-progress').textContent = `Plus que ${remainingVisits} visites pour le cadeau`;
+      }
+
+      const stampsContainer = document.getElementById('stamps-container');
+      stampsContainer.innerHTML = '';
+
+      for (let i = 1; i <= rewardGoal; i++) {
+        const stamp = document.createElement('div');
+        stamp.className = 'stamp';
+
+        if (i === rewardGoal) {
+          stamp.classList.add('gift-stamp');
+          stamp.textContent = '🎁';
+          if (hasGift) {
+            stamp.classList.add('gift-ready');
+          }
+        } else {
+          stamp.textContent = i;
+          if (i <= shownVisits) {
+            stamp.classList.add('active');
+          }
+        }
+
+        stampsContainer.appendChild(stamp);
+      }
+    }
+
+    function resetClientView() {
+      document.getElementById('client-start').classList.remove('hidden');
+      document.getElementById('register-box').classList.add('hidden');
+      document.getElementById('customer-card-view').classList.add('hidden');
+      document.getElementById('search-phone').value = '';
+      document.getElementById('reg-phone').value = '';
+      document.getElementById('reg-name').value = '';
+      currentCustomerPhone = null;
+    }
+
+    async function verifyPin() {
+      const pin = document.getElementById('admin-pin').value.trim();
+      if (pin === SALON_PIN) {
+        document.getElementById('admin-login').classList.add('hidden');
+        document.getElementById('admin-panel').classList.remove('hidden');
+        document.getElementById('admin-pin').value = '';
+        await syncFromCloud();
+        updateGoalUI();
+      } else {
+        alert('Code PIN incorrect.');
+      }
+    }
+
+    async function adminSearchCustomer() {
+      const phone = document.getElementById('admin-search-phone').value.trim();
+      if (!phone) {
+        return alert('Veuillez saisir un numéro.');
+      }
+
+      await syncFromCloud();
+
+      if (!customers[phone]) {
+        return alert('Client introuvable.');
+      }
+
+      currentCustomerPhone = phone;
+      const customer = customers[phone];
+      const remaining = Math.max(0, rewardGoal - customer.visits);
+
+      document.getElementById('admin-customer-details').classList.remove('hidden');
+      document.getElementById('admin-card-name').textContent = customer.name;
+      document.getElementById('admin-card-visits').textContent = `Visites : ${customer.visits} — Reste : ${remaining} (sur ${rewardGoal})`;
+    }
+
+    async function addVisit() {
+      if (!currentCustomerPhone || !customers[currentCustomerPhone]) return;
+
+      customers[currentCustomerPhone].visits += 1;
+      await saveToCloud();
+      alert('Visite ajoutée.');
+      await adminSearchCustomer();
+    }
+
+    async function claimReward() {
+      if (!currentCustomerPhone || !customers[currentCustomerPhone]) return;
+
+      if (customers[currentCustomerPhone].visits >= rewardGoal) {
+        customers[currentCustomerPhone].visits -= rewardGoal;
+        await saveToCloud();
+        alert(`Cadeau validé ! ${rewardGoal} visites ont été déduites.`);
+        await adminSearchCustomer();
+      } else {
+        alert(`Le client n’a pas encore atteint ${rewardGoal} visites.`);
+      }
+    }
+
+    function exportBackup() {
+      const payload = {
+        rewardGoal: rewardGoal,
+        customers: customers
+      };
+      const dataStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const date = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `urbancut-sauvegarde-${date}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function triggerImport() {
+      document.getElementById('import-file').click();
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+            return alert('Fichier de sauvegarde invalide.');
+          }
+          if (parsed.customers && typeof parsed.customers === 'object') {
+            customers = parsed.customers;
+            if (parsed.rewardGoal) {
+              rewardGoal = parseInt(parsed.rewardGoal, 10) || rewardGoal;
+            }
+          } else {
+            customers = parsed;
+          }
+          await saveToCloud();
+          updateGoalUI(false);
+          alert('Sauvegarde importée avec succès.');
+          document.getElementById('admin-customer-details').classList.add('hidden');
+        } catch (err) {
+          alert('Impossible de lire ce fichier.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    updateGoalUI(false);
+    syncFromCloud();
+  </script>
+</body>
+</html>
