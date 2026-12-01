@@ -3,374 +3,105 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Urban Cut — Fidélité VIP</title>
+  <title>Urban Cut — Fidélité</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card-bg: #162033;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
       --accent: #d97706;
-      --accent-soft: rgba(217, 119, 6, 0.16);
       --accent-hover: #b45309;
       --text: #f8fafc;
       --subtext: #94a3b8;
       --border: #334155;
       --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.16);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    body {
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
-      color: var(--text);
-      padding: 20px;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 540px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 22px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
-    }
-
-    .brand-badge {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(217, 119, 6, 0.4);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    h1 {
-      color: var(--text);
-      letter-spacing: 2px;
-      font-size: 30px;
-    }
-
-    h1 span {
-      color: var(--accent);
-    }
-
-    p.sub {
-      color: var(--subtext);
-      font-size: 14px;
-      margin-top: 6px;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-    }
-
-    .vip-card {
-      background: linear-gradient(145deg, #1e293b 0%, #111827 100%);
-      border: 1.5px solid rgba(217, 119, 6, 0.65);
-    }
-
-    .vip-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .vip-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(217, 119, 6, 0.35);
-    }
-
-    h2 {
-      font-size: 19px;
-      margin-bottom: 12px;
-      color: var(--accent);
-    }
-
-    .welcome-note {
-      font-size: 14px;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-      line-height: 1.45;
-    }
-
-    input {
-      width: 100%;
-      padding: 14px;
-      margin-bottom: 12px;
-      background: #0b1120;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: #fff;
-      font-size: 16px;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    button {
-      width: 100%;
-      padding: 14px 16px;
-      background: var(--accent);
-      border: none;
-      border-radius: 10px;
-      color: #fff;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-      margin-bottom: 10px;
-      min-height: 48px;
-    }
-
-    button:hover {
-      background: var(--accent-hover);
-    }
-
-    button.secondary {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-    }
-
-    button.secondary:hover {
-      background: var(--border);
-      color: #fff;
-    }
-
-    button.success-btn {
-      background: var(--success);
-      color: #fff;
-    }
-
-    button.success-btn:hover {
-      background: #059669;
-    }
-
-    .progress-wrapper {
-      margin: 14px 0 8px;
-    }
-
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 10px;
-      background: #0b1120;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #b45309, #f59e0b);
-      transition: width 0.3s ease;
-    }
-
-    .stamps {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin: 16px 0;
-    }
-
-    .stamp {
-      aspect-ratio: 1;
-      border: 2px dashed var(--border);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      color: var(--subtext);
-      font-weight: 700;
-      background: rgba(11, 17, 32, 0.5);
-    }
-
-    .stamp.active {
-      border: 2px solid var(--accent);
-      background: var(--accent-soft);
-      color: #fbbf24;
-    }
-
-    .reward-banner {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--success-soft);
-      border: 1px solid rgba(16, 185, 129, 0.55);
-      color: #6ee7b7;
-      font-weight: 700;
-      font-size: 14px;
-      line-height: 1.45;
-    }
-
-    .history-list {
-      list-style: none;
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--subtext);
-      max-height: 170px;
-      overflow-y: auto;
-    }
-
-    .history-list li {
-      padding: 8px 4px;
-      border-bottom: 1px dashed var(--border);
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .admin-box {
-      margin-top: 14px;
-      background: #0b1120;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 13px;
-      text-align: left;
-    }
-
-    th, td {
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--accent);
-    }
-
-    .hidden {
-      display: none;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 500px; }
+    header { text-align: center; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    h1 { color: var(--accent); letter-spacing: 2px; font-size: 28px; }
+    p.sub { color: var(--subtext); font-size: 14px; margin-top: 4px; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3); }
+    .vip-border { border-color: rgba(217, 119, 6, 0.75); }
+    h2 { font-size: 18px; margin-bottom: 12px; color: var(--accent); }
+    input { width: 100%; padding: 12px; margin-bottom: 12px; background: #0f172a; border: 1px solid var(--border); border-radius: 8px; color: #fff; font-size: 16px; }
+    button { width: 100%; padding: 12px; background: var(--accent); border: none; border-radius: 8px; color: #fff; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.2s; margin-bottom: 8px; }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { background: transparent; border: 1px solid var(--border); color: var(--subtext); }
+    button.secondary:hover { background: var(--border); color: #fff; }
+    button.success { background: var(--success); color: #fff; }
+    button.success:hover { background: #059669; }
+    .progress-bar { width: 100%; height: 8px; background: #0f172a; border-radius: 999px; overflow: hidden; margin: 10px 0 14px; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease; }
+    .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 16px 0; }
+    .stamp { aspect-ratio: 1; border: 2px dashed var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--border); font-weight: bold; }
+    .stamp.active { border: 2px solid var(--accent); background: rgba(217,119,6,0.15); color: var(--accent); }
+    .reward-alert { padding: 10px 12px; border-radius: 8px; background: rgba(16,185,129,0.15); border: 1px solid var(--success); color: #6ee7b7; font-size: 14px; font-weight: bold; margin-bottom: 12px; }
+    .history-list { list-style: none; margin-top: 10px; font-size: 13px; color: var(--subtext); max-height: 150px; overflow-y: auto; }
+    .history-list li { padding: 6px 0; border-bottom: 1px dashed var(--border); display: flex; justify-content: space-between; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; text-align: left; }
+    th, td { padding: 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent); }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
 
 <div class="container">
   <header>
-    <div class="brand-badge">✂ VIP Club • Barbershop</div>
-    <h1>URBAN <span>CUT</span></h1>
-    <p class="sub">Programme de Fidélité Officiel — Précision &amp; Style</p>
+    <h1>URBAN CUT</h1>
+    <p class="sub">✂ Programme de Fidélité VIP</p>
   </header>
 
+  <!-- خانة الزبون -->
   <div id="clientView">
     <div class="card">
       <h2>Accès Carte Client</h2>
-      <p class="welcome-note">Bienvenue chez Urban Cut. Saisissez votre numéro pour consulter votre carte ou créez la vôtre.</p>
-      <input type="tel" id="clientPhone" placeholder="N° de téléphone (ex: 06 12 34 56 78 ou +33...)">
-      <button type="button" id="btnSearchClient">Voir ma carte</button>
-
-      <input type="text" id="newClientName" placeholder="Votre Nom et Prénom" style="margin-top: 10px;">
-      <button type="button" class="secondary" id="btnCreateClient">Créer ma carte fidélité (0 visite)</button>
+      <input type="tel" id="clientPhone" placeholder="N° de téléphone (ex: 0612345678)">
+      <button type="button" onclick="searchClient()">Voir ma carte</button>
+      <input type="text" id="newClientName" placeholder="Votre Nom et Prénom" style="margin-top: 12px;">
+      <button type="button" class="secondary" onclick="createClient()">Créer ma carte fidélité (0 visite)</button>
     </div>
 
-    <div id="cardDisplay" class="card vip-card hidden">
-      <div class="vip-top">
-        <h2 id="displayName" style="margin-bottom: 0;">-</h2>
-        <span class="vip-tag">💈 MEMBRE VIP</span>
-      </div>
+    <div id="cardDisplay" class="card vip-border hidden">
+      <h2 id="displayName">-</h2>
       <p style="color: var(--subtext); font-size: 14px;" id="displayPhone"></p>
-      <p class="welcome-note" style="margin-top: 8px;">Merci pour votre fidélité chez Urban Cut.</p>
-
-      <div class="progress-wrapper">
-        <div class="progress-header">
-          <span id="rewardStatus">Visites : 0 / 5</span>
-          <span id="remainingText" style="color: #fbbf24;"></span>
-        </div>
-        <div class="progress-bar-bg">
-          <div id="progressBarFill" class="progress-bar-fill"></div>
-        </div>
-      </div>
-
+      <p id="rewardStatus" style="font-weight: bold; margin-top: 10px;"></p>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
       <div class="stamps" id="stampsContainer"></div>
-
-      <div id="clientRewardBanner" class="reward-banner hidden">
-        🎁 Félicitations ! Votre cadeau fidélité est prêt lors de votre passage au salon.
-      </div>
+      <div id="clientRewardAlert" class="reward-alert hidden">🎁 Cadeau débloqué ! Votre récompense est prête au salon.</div>
 
       <h3 style="font-size: 14px; color: var(--accent); margin-top: 16px;">Historique des visites</h3>
       <ul class="history-list" id="historyList"></ul>
     </div>
   </div>
 
+  <!-- خانة الصالون -->
   <div class="card">
-    <button type="button" class="secondary" id="btnToggleSalon">💈 Accès Salon (PIN)</button>
-    <div id="salonPanel" class="hidden" style="margin-top: 14px;">
+    <button type="button" class="secondary" onclick="toggleSalonPanel()">Accès Salon (PIN)</button>
+    <div id="salonPanel" class="hidden" style="margin-top: 12px;">
       <input type="password" id="pinInput" placeholder="Entrez le PIN Salon">
-      <button type="button" id="btnLoginSalon">Valider PIN</button>
+      <button type="button" onclick="loginSalon()">Valider PIN</button>
 
       <div id="salonControls" class="hidden" style="margin-top: 16px; border-top: 1px solid var(--border); padding-top: 16px;">
-        <h2>Gestion Salon (Tablette)</h2>
-        <input type="tel" id="adminSearchPhone" placeholder="Rechercher par n° (06..., +33..., avec espaces)">
-        <button type="button" id="btnAdminSearch">Chercher Client</button>
+        <h2>Gestion Salon</h2>
+        <input type="tel" id="adminSearchPhone" placeholder="Rechercher par n° de téléphone">
+        <button type="button" onclick="adminSearch()">Chercher Client</button>
 
-        <div id="adminClientDetails" class="admin-box hidden">
-          <h3 id="adminName" style="color: #fff; font-size: 18px;"></h3>
-          <p id="adminPhoneNormalized" style="color: var(--subtext); font-size: 13px; margin-top: 2px;"></p>
-          <p id="adminVisits" style="color: #fbbf24; font-weight: 700; margin: 8px 0;"></p>
-
-          <div id="adminRewardAlert" class="reward-banner hidden" style="margin-bottom: 12px;">
-            🎁 Client éligible au cadeau maintenant ! Vérifiez avant de réinitialiser le compteur.
-          </div>
-
-          <button type="button" class="success-btn" id="btnAddVisite">+ Ajouter 1 visite (avec Date &amp; Heure)</button>
-          <button type="button" class="secondary" id="btnResetVisites">Offrir le cadeau &amp; Réinitialiser</button>
+        <div id="adminClientDetails" class="hidden" style="margin-top: 12px; background: #0f172a; padding: 12px; border-radius: 8px;">
+          <h3 id="adminName" style="color: #fff;"></h3>
+          <p id="adminVisits" style="color: var(--accent); margin: 6px 0;"></p>
+          <div id="adminRewardAlert" class="reward-alert hidden">🎁 Client éligible au cadeau !</div>
+          <button type="button" class="success" onclick="addVisite()">+ Ajouter 1 visite (avec Date)</button>
+          <button type="button" class="secondary" onclick="resetVisites()">Offrir le cadeau &amp; Réinitialiser</button>
         </div>
 
-        <button type="button" class="secondary" style="margin-top: 14px;" id="btnShowAllClients">📋 Afficher Tous les Clients</button>
+        <button type="button" style="margin-top: 16px;" onclick="showAllClients()">📋 Afficher Tous les Clients</button>
 
-        <div id="allClientsList" class="admin-box hidden" style="max-height: 280px; overflow-y: auto;">
+        <div id="allClientsList" class="hidden" style="margin-top: 12px; max-height: 250px; overflow-y: auto;">
           <table>
             <thead>
-              <tr>
-                <th>Nom</th>
-                <th>Téléphone</th>
-                <th>Visites</th>
-              </tr>
+              <tr><th>Nom</th><th>Tél</th><th>Visites</th></tr>
             </thead>
             <tbody id="clientsTableBody"></tbody>
           </table>
@@ -412,25 +143,20 @@
     const options = { method, headers: { "Content-Type": "application/json" } };
     if (body !== null) options.body = JSON.stringify(body);
     const res = await fetch(`${DB_URL}${path}.json`, options);
-    if (!res.ok) {
-      throw new Error(`Erreur réseau (${res.status})`);
-    }
     return res.json();
   }
 
-  async function findClientByPhoneInput(rawPhone) {
+  async function findClient(rawPhone) {
     const norm = normalizePhone(rawPhone);
     if (!norm) return null;
 
     const direct = await api(`clients/${norm}`);
-    if (direct) {
-      return { key: norm, data: direct };
-    }
+    if (direct) return { key: norm, data: direct };
 
-    const allClients = await api("clients");
-    if (!allClients) return null;
+    const all = await api("clients");
+    if (!all) return null;
 
-    for (const [key, val] of Object.entries(allClients)) {
+    for (const [key, val] of Object.entries(all)) {
       if (!val) continue;
       if (normalizePhone(key) === norm || normalizePhone(val.phone) === norm) {
         return { key, data: val };
@@ -440,87 +166,60 @@
   }
 
   async function createClient() {
-    try {
-      const rawPhone = document.getElementById("clientPhone").value.trim();
-      const name = document.getElementById("newClientName").value.trim();
+    const rawPhone = document.getElementById("clientPhone").value.trim();
+    const name = document.getElementById("newClientName").value.trim();
+    if (!rawPhone || !name) return alert("Veuillez remplir le nom et le numéro de téléphone.");
 
-      if (!rawPhone || !name) {
-        return alert("Veuillez remplir votre nom et votre numéro de téléphone.");
-      }
+    const phone = normalizePhone(rawPhone);
+    if (phone.length < 6) return alert("Numéro de téléphone invalide.");
 
-      const phone = normalizePhone(rawPhone);
-      if (phone.length < 6) {
-        return alert("Veuillez saisir un numéro de téléphone valide.");
-      }
+    const existingPhone = await findClient(phone);
+    if (existingPhone) return alert("Ce numéro est déjà enregistré !");
 
-      const existingByPhone = await findClientByPhoneInput(phone);
-      if (existingByPhone) {
-        return alert("Ce numéro de téléphone est déjà enregistré !");
-      }
-
-      const allClients = await api("clients");
-      if (allClients) {
-        const targetNormName = normalizeName(name);
-        const duplicateName = Object.values(allClients).some(
-          c => c && normalizeName(c.name) === targetNormName
-        );
-        if (duplicateName) {
-          return alert("Ce nom est déjà enregistré dans le système !");
-        }
-      }
-
-      const clientData = {
-        name: name,
-        phone: phone,
-        visits: 0,
-        createdAt: getNowFormatted(),
-        history: []
-      };
-
-      await api(`clients/${phone}`, "PUT", clientData);
-      alert("Carte VIP créée avec succès (0 visite). L'équipe Urban Cut ajoutera vos visites au salon.");
-      renderCard(clientData);
-    } catch (err) {
-      alert("Erreur lors de la création : " + err.message);
+    const all = await api("clients");
+    if (all) {
+      const targetName = normalizeName(name);
+      const existsName = Object.values(all).some(c => c && normalizeName(c.name) === targetName);
+      if (existsName) return alert("Ce nom est déjà enregistré !");
     }
+
+    const clientData = {
+      name: name,
+      phone: phone,
+      visits: 0,
+      createdAt: getNowFormatted(),
+      history: []
+    };
+
+    await api(`clients/${phone}`, "PUT", clientData);
+    alert("Carte créée avec succès (0 visite). L'équipe Salon ajoutera vos visites !");
+    renderCard(clientData);
   }
 
   async function searchClient() {
-    try {
-      const rawPhone = document.getElementById("clientPhone").value.trim();
-      if (!rawPhone) return alert("Entrez votre numéro de téléphone.");
-
-      const found = await findClientByPhoneInput(rawPhone);
-      if (!found) return alert("Client non trouvé.");
-
-      renderCard(found.data);
-    } catch (err) {
-      alert("Erreur de recherche : " + err.message);
-    }
+    const rawPhone = document.getElementById("clientPhone").value.trim();
+    if (!rawPhone) return alert("Entrez votre numéro.");
+    const found = await findClient(rawPhone);
+    if (!found) return alert("Client non trouvé.");
+    renderCard(found.data);
   }
 
   function renderCard(data) {
     document.getElementById("cardDisplay").classList.remove("hidden");
-    document.getElementById("displayName").innerText = data.name || "-";
-    document.getElementById("displayPhone").innerText = `Téléphone : ${data.phone || ""}`;
+    document.getElementById("displayName").innerText = data.name;
+    document.getElementById("displayPhone").innerText = data.phone;
 
     const count = Number(data.visits || 0);
-    const isEligible = count >= targetGoal;
     const remaining = Math.max(0, targetGoal - count);
     const pct = Math.min(100, Math.round((count / targetGoal) * 100));
 
-    document.getElementById("rewardStatus").innerText = `Visites : ${count} / ${targetGoal}`;
-    document.getElementById("remainingText").innerText = isEligible
-      ? "Cadeau débloqué !"
-      : `Plus que ${remaining} visite${remaining > 1 ? "s" : ""}`;
-    document.getElementById("progressBarFill").style.width = `${pct}%`;
+    document.getElementById("rewardStatus").innerText =
+      count >= targetGoal
+        ? `Visites: ${count} / ${targetGoal} — Cadeau prêt !`
+        : `Visites: ${count} / ${targetGoal} (Reste ${remaining})`;
 
-    const clientBanner = document.getElementById("clientRewardBanner");
-    if (isEligible) {
-      clientBanner.classList.remove("hidden");
-    } else {
-      clientBanner.classList.add("hidden");
-    }
+    document.getElementById("progressFill").style.width = `${pct}%`;
+    document.getElementById("clientRewardAlert").classList.toggle("hidden", count < targetGoal);
 
     const stampsContainer = document.getElementById("stampsContainer");
     stampsContainer.innerHTML = "";
@@ -536,11 +235,11 @@
     if (Array.isArray(data.history) && data.history.length > 0) {
       data.history.forEach((h, idx) => {
         const li = document.createElement("li");
-        li.innerHTML = `<span>✂ Visite #${idx + 1}</span><span>${h}</span>`;
+        li.innerHTML = `<span>Visite #${idx + 1}</span> <span>${h}</span>`;
         historyList.appendChild(li);
       });
     } else {
-      historyList.innerHTML = "<li>Aucune visite enregistrée pour le moment</li>";
+      historyList.innerHTML = "<li>Aucune visite enregistrée</li>";
     }
   }
 
@@ -549,8 +248,7 @@
   }
 
   function loginSalon() {
-    const pin = document.getElementById("pinInput").value.trim();
-    if (pin === SALON_PIN) {
+    if (document.getElementById("pinInput").value.trim() === SALON_PIN) {
       document.getElementById("salonControls").classList.remove("hidden");
       alert("Accès Salon Validé.");
     } else {
@@ -558,100 +256,76 @@
     }
   }
 
-  async function adminSearch(overridePhone = null) {
-    try {
-      const rawPhone = (overridePhone || document.getElementById("adminSearchPhone").value).trim();
-      if (!rawPhone) return alert("Entrez un numéro de téléphone.");
+  async function refreshAdminView(key) {
+    const fresh = await api(`clients/${key}`);
+    if (!fresh) return;
+    currentAdminClient = fresh;
+    currentAdminKey = key;
 
-      const found = await findClientByPhoneInput(rawPhone);
-      if (!found) return alert("Client non trouvé.");
+    const count = Number(fresh.visits || 0);
+    document.getElementById("adminClientDetails").classList.remove("hidden");
+    document.getElementById("adminName").innerText = `${fresh.name} (${fresh.phone})`;
+    document.getElementById("adminVisits").innerText = `Visites actuelles: ${count} / ${targetGoal}`;
+    document.getElementById("adminRewardAlert").classList.toggle("hidden", count < targetGoal);
+  }
 
-      currentAdminClient = found.data;
-      currentAdminKey = found.key;
-
-      const visitsCount = Number(currentAdminClient.visits || 0);
-      const isEligible = visitsCount >= targetGoal;
-
-      document.getElementById("adminClientDetails").classList.remove("hidden");
-      document.getElementById("adminName").innerText = currentAdminClient.name;
-      document.getElementById("adminPhoneNormalized").innerText = `Numéro : ${currentAdminClient.phone}`;
-      document.getElementById("adminVisits").innerText = `Visites actuelles : ${visitsCount} / ${targetGoal}`;
-
-      const adminAlert = document.getElementById("adminRewardAlert");
-      if (isEligible) {
-        adminAlert.classList.remove("hidden");
-      } else {
-        adminAlert.classList.add("hidden");
-      }
-    } catch (err) {
-      alert("Erreur lors de la recherche : " + err.message);
-    }
+  async function adminSearch() {
+    const rawPhone = document.getElementById("adminSearchPhone").value.trim();
+    if (!rawPhone) return;
+    const found = await findClient(rawPhone);
+    if (!found) return alert("Client non trouvé.");
+    await refreshAdminView(found.key);
   }
 
   async function addVisite() {
-    try {
-      if (!currentAdminClient || !currentAdminKey) return;
-      const now = getNowFormatted();
-      currentAdminClient.visits = Number(currentAdminClient.visits || 0) + 1;
-      if (!Array.isArray(currentAdminClient.history)) {
-        currentAdminClient.history = [];
-      }
-      currentAdminClient.history.push(now);
+    if (!currentAdminClient || !currentAdminKey) return;
+    const now = getNowFormatted();
+    const nextVisits = Number(currentAdminClient.visits || 0) + 1;
+    const nextHistory = Array.isArray(currentAdminClient.history) ? [...currentAdminClient.history] : [];
+    nextHistory.push(now);
 
-      await api(`clients/${currentAdminKey}`, "PUT", currentAdminClient);
-      alert(`Visite ajoutée le ${now}`);
-      await adminSearch(currentAdminKey);
-    } catch (err) {
-      alert("Erreur lors de l'ajout de visite : " + err.message);
-    }
+    const updated = {
+      ...currentAdminClient,
+      visits: nextVisits,
+      history: nextHistory
+    };
+
+    await api(`clients/${currentAdminKey}`, "PUT", updated);
+    await refreshAdminView(currentAdminKey);
+    alert(`Visite ajoutée le ${now}`);
   }
 
   async function resetVisites() {
-    try {
-      if (!currentAdminClient || !currentAdminKey) return;
-      const confirmed = confirm(
-        `Confirmer l'offre du cadeau pour "${currentAdminClient.name}" et réinitialiser le compteur à 0 ?`
-      );
-      if (!confirmed) return;
+    if (!currentAdminClient || !currentAdminKey) return;
+    const ok = confirm(`Confirmer l'offre du cadeau pour "${currentAdminClient.name}" et remettre le compteur à 0 ?`);
+    if (!ok) return;
 
-      currentAdminClient.visits = 0;
-      await api(`clients/${currentAdminKey}`, "PUT", currentAdminClient);
-      alert("Cadeau offert ! Compteur réinitialisé à 0.");
-      await adminSearch(currentAdminKey);
-    } catch (err) {
-      alert("Erreur lors de la réinitialisation : " + err.message);
-    }
+    const updated = {
+      ...currentAdminClient,
+      visits: 0
+    };
+
+    await api(`clients/${currentAdminKey}`, "PUT", updated);
+    await refreshAdminView(currentAdminKey);
+    alert("Cadeau offert ! Compteur réinitialisé à 0.");
   }
 
   async function showAllClients() {
-    try {
-      const clients = await api("clients");
-      const tbody = document.getElementById("clientsTableBody");
-      tbody.innerHTML = "";
-      if (!clients) {
-        tbody.innerHTML = "<tr><td colspan='3'>Aucun client enregistré.</td></tr>";
-      } else {
-        Object.values(clients).forEach(c => {
-          if (!c) return;
-          const tr = document.createElement("tr");
-          tr.innerHTML = `<td>${c.name || ""}</td><td>${c.phone || ""}</td><td>${Number(c.visits || 0)}</td>`;
-          tbody.appendChild(tr);
-        });
-      }
-      document.getElementById("allClientsList").classList.toggle("hidden");
-    } catch (err) {
-      alert("Erreur lors du chargement des clients : " + err.message);
+    const clients = await api("clients");
+    const tbody = document.getElementById("clientsTableBody");
+    tbody.innerHTML = "";
+    if (!clients) {
+      tbody.innerHTML = "<tr><td colspan='3'>Aucun client.</td></tr>";
+    } else {
+      Object.values(clients).forEach(c => {
+        if (!c) return;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${c.name || ""}</td><td>${c.phone || ""}</td><td>${Number(c.visits || 0)}</td>`;
+        tbody.appendChild(tr);
+      });
     }
+    document.getElementById("allClientsList").classList.toggle("hidden");
   }
-
-  document.getElementById("btnSearchClient").addEventListener("click", searchClient);
-  document.getElementById("btnCreateClient").addEventListener("click", createClient);
-  document.getElementById("btnToggleSalon").addEventListener("click", toggleSalonPanel);
-  document.getElementById("btnLoginSalon").addEventListener("click", loginSalon);
-  document.getElementById("btnAdminSearch").addEventListener("click", () => adminSearch());
-  document.getElementById("btnAddVisite").addEventListener("click", addVisite);
-  document.getElementById("btnResetVisites").addEventListener("click", resetVisites);
-  document.getElementById("btnShowAllClients").addEventListener("click", showAllClients);
 </script>
 </body>
 </html>
