@@ -55,6 +55,27 @@
       letter-spacing: 2px;
       color: var(--accent-gold);
       text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scissor-trigger {
+      font-size: 1.55rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      border-radius: 8px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .scissor-trigger:active {
+      transform: scale(0.92);
+      background-color: rgba(197, 160, 89, 0.16);
     }
 
     .subtitle {
@@ -249,6 +270,23 @@
       font-size: 1.35rem;
       font-weight: 800;
       color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .contact-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: rgba(197, 160, 89, 0.18);
+      border: 1px solid var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
     }
 
     .customer-phone {
@@ -303,11 +341,34 @@
       border-top: 1px solid var(--border-color);
     }
 
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
     .section-title {
       font-size: 0.95rem;
       font-weight: 700;
-      margin-bottom: 12px;
       color: var(--accent-gold);
+    }
+
+    .toggle-pill-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: #262626;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toggle-pill-btn:hover {
+      border-color: var(--accent-gold);
     }
 
     .visits-log {
@@ -376,6 +437,22 @@
       font-weight: 700;
       font-size: 0.96rem;
       color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-avatar-sm {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: rgba(197, 160, 89, 0.16);
+      border: 1px solid var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
     }
 
     .client-item-sub {
@@ -436,11 +513,14 @@
 
   <div class="container">
     <header>
-      <div class="logo">Urban Cut</div>
+      <div class="logo">
+        <span>Urban Cut</span>
+        <span class="scissor-trigger" id="scissor-salon-trigger" title="Accès Salon">✂</span>
+      </div>
       <div class="subtitle" id="header-subtitle">5 visites = 1 cadeau</div>
     </header>
 
-    <div class="nav-tabs">
+    <div class="nav-tabs hidden" id="nav-tabs-bar">
       <button class="tab-btn active" id="tab-client" onclick="switchTab('client')">Client</button>
       <button class="tab-btn" id="tab-admin" onclick="switchTab('admin')">Salon (PIN)</button>
     </div>
@@ -475,7 +555,10 @@
 
       <div id="customer-card-view" class="hidden">
         <div class="customer-info">
-          <div class="customer-name" id="card-name">--</div>
+          <div class="customer-name">
+            <span class="contact-avatar">👤</span>
+            <span id="card-name">--</span>
+          </div>
           <div class="customer-phone" id="card-phone">--</div>
         </div>
 
@@ -504,6 +587,7 @@
           <input type="password" id="admin-pin" inputmode="numeric" placeholder="Entrez le code PIN">
         </div>
         <button class="btn" onclick="verifyPin()">Déverrouiller</button>
+        <button type="button" class="btn btn-secondary" onclick="returnToClientOnly()">Retour à l'espace client</button>
       </div>
 
       <div id="admin-panel" class="hidden">
@@ -515,7 +599,10 @@
 
         <div id="admin-customer-details" class="hidden" style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 18px;">
           <div class="customer-info">
-            <div class="customer-name" id="admin-card-name">--</div>
+            <div class="customer-name">
+              <span class="contact-avatar">👤</span>
+              <span id="admin-card-name">--</span>
+            </div>
             <div class="customer-phone" id="admin-card-visits">Visites : 0</div>
           </div>
 
@@ -531,29 +618,43 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">Liste des clients inscrits</div>
-          <button type="button" class="btn btn-secondary" onclick="toggleClientsDirectory()">Afficher / Masquer la liste des clients</button>
+          <div class="section-header-row">
+            <div class="section-title">Liste des clients inscrits</div>
+            <button type="button" class="toggle-pill-btn" onclick="toggleClientsDirectory()">Afficher / Masquer la liste des clients</button>
+          </div>
           <div id="clients-directory" class="client-list-container hidden"></div>
         </div>
 
         <div class="section-box">
-          <div class="section-title" id="goal-label">Objectif cadeau actuel : 5 visites</div>
-          <div class="preset-row">
-            <button type="button" class="preset-btn" id="preset-5" onclick="setRewardGoal(5)">5 visites</button>
-            <button type="button" class="preset-btn" id="preset-10" onclick="setRewardGoal(10)">10 visites</button>
+          <div class="section-header-row">
+            <div class="section-title" id="goal-label">Objectif cadeau actuel : 10 visites</div>
+            <button type="button" class="toggle-pill-btn" onclick="toggleSectionBox('goal-content-box')">Afficher / Masquer</button>
           </div>
-          <div class="custom-goal-row">
-            <input type="number" id="custom-goal-input" min="1" max="50" placeholder="Autre nombre">
-            <button type="button" class="btn" onclick="applyCustomGoal()">Valider</button>
+          <div id="goal-content-box" class="hidden">
+            <div class="preset-row">
+              <button type="button" class="preset-btn" id="preset-5" onclick="setRewardGoal(5)">5 visites</button>
+              <button type="button" class="preset-btn" id="preset-10" onclick="setRewardGoal(10)">10 visites</button>
+            </div>
+            <div class="custom-goal-row">
+              <input type="number" id="custom-goal-input" min="1" max="50" placeholder="Autre nombre">
+              <button type="button" class="btn" onclick="applyCustomGoal()">Valider</button>
+            </div>
           </div>
         </div>
 
         <div class="section-box">
-          <div class="section-title">Sauvegarde des clients</div>
-          <button class="btn btn-secondary" onclick="exportBackup()">Exporter la sauvegarde</button>
-          <button class="btn btn-secondary" onclick="triggerImport()">Importer une sauvegarde</button>
-          <input type="file" id="import-file" accept=".json,application/json" class="hidden" onchange="importBackup(event)">
+          <div class="section-header-row">
+            <div class="section-title">Sauvegarde des clients</div>
+            <button type="button" class="toggle-pill-btn" onclick="toggleSectionBox('backup-content-box')">Afficher / Masquer</button>
+          </div>
+          <div id="backup-content-box" class="hidden">
+            <button class="btn btn-secondary" onclick="exportBackup()">Exporter la sauvegarde</button>
+            <button class="btn btn-secondary" onclick="triggerImport()">Importer une sauvegarde</button>
+            <input type="file" id="import-file" accept=".json,application/json" class="hidden" onchange="importBackup(event)">
+          </div>
         </div>
+
+        <button type="button" class="btn btn-secondary" style="margin-top: 20px;" onclick="returnToClientOnly()">Masquer l'espace salon</button>
       </div>
     </div>
   </div>
@@ -562,10 +663,56 @@
     const SALON_PIN = '3330';
     const DB_URL = 'https://urbancut-75ae3-default-rtdb.europe-west1.firebasedatabase.app';
 
-    let rewardGoal = parseInt(localStorage.getItem('urbancut_reward_goal'), 10) || 5;
+    let rewardGoal = parseInt(localStorage.getItem('urbancut_reward_goal'), 10) || 10;
     let customers = JSON.parse(localStorage.getItem('urbancut_customers_v2')) || {};
     let currentCustomerPhone = null;
     let editingPhoneKey = null;
+    let salonUnlocked = false;
+
+    function openSalonAccess() {
+      document.getElementById('nav-tabs-bar').classList.remove('hidden');
+      switchTab('admin');
+    }
+
+    function returnToClientOnly() {
+      document.getElementById('nav-tabs-bar').classList.add('hidden');
+      switchTab('client');
+    }
+
+    function toggleSectionBox(boxId) {
+      const el = document.getElementById(boxId);
+      if (el) {
+        el.classList.toggle('hidden');
+      }
+    }
+
+    (function setupScissorTrigger() {
+      const trigger = document.getElementById('scissor-salon-trigger');
+      if (!trigger) return;
+      let pressTimer = null;
+
+      const startPress = () => {
+        clearTimeout(pressTimer);
+        pressTimer = setTimeout(() => {
+          openSalonAccess();
+        }, 700);
+      };
+
+      const cancelPress = () => {
+        clearTimeout(pressTimer);
+      };
+
+      trigger.addEventListener('mousedown', startPress);
+      trigger.addEventListener('mouseup', cancelPress);
+      trigger.addEventListener('mouseleave', cancelPress);
+      trigger.addEventListener('touchstart', startPress, { passive: true });
+      trigger.addEventListener('touchend', cancelPress);
+      trigger.addEventListener('touchcancel', cancelPress);
+
+      if (window.location.hash === '#salon') {
+        openSalonAccess();
+      }
+    })();
 
     function getDateTimeData() {
       const now = new Date();
@@ -610,7 +757,7 @@
         const leftSpan = document.createElement('span');
         leftSpan.textContent = `Visite #${idx + 1}`;
         const rightSpan = document.createElement('span');
-        
+
         if (showTime) {
           rightSpan.textContent = entry && entry.full ? entry.full : (entry.label || String(entry));
         } else {
@@ -825,6 +972,7 @@
     async function verifyPin() {
       const pin = document.getElementById('admin-pin').value.trim();
       if (pin === SALON_PIN) {
+        salonUnlocked = true;
         document.getElementById('admin-login').classList.add('hidden');
         document.getElementById('admin-panel').classList.remove('hidden');
         document.getElementById('admin-pin').value = '';
@@ -865,7 +1013,7 @@
       if (!Array.isArray(customer.visitLogs)) {
         customer.visitLogs = [];
       }
-      
+
       const timeData = getDateTimeData();
       customer.visitLogs.push({
         date: timeData.date,
@@ -937,7 +1085,16 @@
         const infoDiv = document.createElement('div');
         const nameDiv = document.createElement('div');
         nameDiv.className = 'client-item-name';
-        nameDiv.textContent = client.name || 'Sans nom';
+
+        const avatarSpan = document.createElement('span');
+        avatarSpan.className = 'contact-avatar-sm';
+        avatarSpan.textContent = '👤';
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = client.name || 'Sans nom';
+
+        nameDiv.appendChild(avatarSpan);
+        nameDiv.appendChild(textSpan);
 
         const subDiv = document.createElement('div');
         subDiv.className = 'client-item-sub';
