@@ -488,7 +488,7 @@
         <div class="stamps-grid" id="stamps-container"></div>
 
         <div class="visits-log">
-          <div class="visits-log-title">Dates et heures des visites</div>
+          <div class="visits-log-title">Dates des visites</div>
           <ul class="visits-log-list" id="client-visits-list"></ul>
         </div>
 
@@ -567,11 +567,15 @@
     let currentCustomerPhone = null;
     let editingPhoneKey = null;
 
-    function getDateTimeLabel() {
+    function getDateTimeData() {
       const now = new Date();
-      const dateStr = now.toLocaleDateString('fr-FR');
-      const timeStr = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      return `${dateStr} à ${timeStr}`;
+      const dateOnly = now.toLocaleDateString('fr-FR');
+      const timeOnly = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      return {
+        date: dateOnly,
+        time: timeOnly,
+        full: `${dateOnly} à ${timeOnly}`
+      };
     }
 
     function normalizeVisitEntries(customer) {
@@ -581,12 +585,12 @@
       const count = parseInt(customer.visits, 10) || 0;
       const fallback = [];
       for (let i = 0; i < count; i++) {
-        fallback.push({ label: 'Date non enregistrée' });
+        fallback.push({ date: 'Date non enregistrée', full: 'Date non enregistrée' });
       }
       return fallback;
     }
 
-    function renderVisitsList(elementId, customer) {
+    function renderVisitsList(elementId, customer, showTime = true) {
       const listEl = document.getElementById(elementId);
       if (!listEl) return;
       listEl.innerHTML = '';
@@ -606,7 +610,13 @@
         const leftSpan = document.createElement('span');
         leftSpan.textContent = `Visite #${idx + 1}`;
         const rightSpan = document.createElement('span');
-        rightSpan.textContent = entry && entry.label ? entry.label : String(entry);
+        
+        if (showTime) {
+          rightSpan.textContent = entry && entry.full ? entry.full : (entry.label || String(entry));
+        } else {
+          rightSpan.textContent = entry && entry.date ? entry.date : (entry.full ? entry.full.split(' à ')[0] : String(entry));
+        }
+
         li.appendChild(leftSpan);
         li.appendChild(rightSpan);
         listEl.appendChild(li);
@@ -670,7 +680,7 @@
           const remaining = Math.max(0, rewardGoal - customer.visits);
           document.getElementById('admin-card-name').textContent = customer.name;
           document.getElementById('admin-card-visits').textContent = `Visites : ${customer.visits} — Reste : ${remaining} (sur ${rewardGoal})`;
-          renderVisitsList('admin-visits-list', customer);
+          renderVisitsList('admin-visits-list', customer, true);
         }
       }
     }
@@ -723,8 +733,7 @@
         currentCustomerPhone = phone;
         renderCustomerCard(customers[phone]);
       } else {
-        document.getElementById('reg-phone').value = phone;
-        showRegisterForm();
+        alert('Numéro non enregistré ou invalide !');
       }
     }
 
@@ -800,7 +809,7 @@
         stampsContainer.appendChild(stamp);
       }
 
-      renderVisitsList('client-visits-list', customer);
+      renderVisitsList('client-visits-list', customer, false);
     }
 
     function resetClientView() {
@@ -845,7 +854,7 @@
       document.getElementById('admin-customer-details').classList.remove('hidden');
       document.getElementById('admin-card-name').textContent = customer.name;
       document.getElementById('admin-card-visits').textContent = `Visites : ${customer.visits} — Reste : ${remaining} (sur ${rewardGoal})`;
-      renderVisitsList('admin-visits-list', customer);
+      renderVisitsList('admin-visits-list', customer, true);
     }
 
     async function addVisit() {
@@ -856,8 +865,12 @@
       if (!Array.isArray(customer.visitLogs)) {
         customer.visitLogs = [];
       }
+      
+      const timeData = getDateTimeData();
       customer.visitLogs.push({
-        label: getDateTimeLabel()
+        date: timeData.date,
+        time: timeData.time,
+        full: timeData.full
       });
 
       await saveToCloud();
