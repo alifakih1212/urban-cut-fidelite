@@ -6,17 +6,50 @@
   <title>Urban Cut - Fidélité</title>
   <style>
     :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --surface-soft: #f1f5f9;
+      --accent-gold: #0f172a;
+      --accent-gold-hover: #1e293b;
+      --accent-gold-text: #ffffff;
+      --brand-highlight: #b45309;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --success-border: #16a34a;
+      --success-text: #15803d;
+      --danger-color: #dc2626;
+    }
+
+    body.theme-soft-gray {
+      --bg-color: #eef2f6;
+      --card-bg: #ffffff;
+      --surface-soft: #e2e8f0;
+      --border-color: #cbd5e1;
+    }
+
+    body.theme-warm-ivory {
+      --bg-color: #faf7f2;
+      --card-bg: #ffffff;
+      --surface-soft: #f3ede2;
+      --border-color: #e7dfd1;
+    }
+
+    body.theme-dark {
       --bg-color: #121212;
       --card-bg: #1e1e1e;
+      --surface-soft: #262626;
       --accent-gold: #c5a059;
       --accent-gold-hover: #b38f48;
+      --accent-gold-text: #000000;
+      --brand-highlight: #c5a059;
       --text-main: #f5f5f5;
       --text-muted: #b0b0b0;
       --border-color: #333333;
       --success-bg: rgba(46, 125, 50, 0.22);
       --success-border: #4caf50;
       --success-text: #a5d6a7;
-      --danger-color: #ef5350;
     }
 
     * {
@@ -33,6 +66,7 @@
       display: flex;
       justify-content: center;
       padding: 20px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .container {
@@ -53,7 +87,7 @@
       font-size: 2.1rem;
       font-weight: 800;
       letter-spacing: 2px;
-      color: var(--accent-gold);
+      color: var(--text-main);
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
@@ -62,27 +96,34 @@
       -webkit-user-select: none;
     }
 
+    .logo-accent {
+      color: var(--brand-highlight);
+    }
+
     .scissor-trigger {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 2px 6px;
-      border-radius: 8px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-color);
+      touch-action: manipulation;
       transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
     .scissor-trigger:active {
-      transform: scale(0.92);
-      background-color: rgba(197, 160, 89, 0.16);
+      transform: scale(0.93);
     }
 
     .subtitle {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      letter-spacing: 0.8px;
-      margin-top: 4px;
+      letter-spacing: 0.6px;
+      margin-top: 6px;
+      font-weight: 600;
     }
 
     .nav-tabs {
@@ -96,7 +137,7 @@
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       color: var(--text-muted);
-      border-radius: 10px;
+      border-radius: 999px;
       cursor: pointer;
       font-weight: 700;
       font-size: 0.95rem;
@@ -105,16 +146,16 @@
 
     .tab-btn.active {
       background-color: var(--accent-gold);
-      color: #000;
+      color: var(--accent-gold-text);
       border-color: var(--accent-gold);
     }
 
     .card {
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
-      border-radius: 14px;
+      border-radius: 18px;
       padding: 22px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
     }
 
     .form-group {
@@ -125,52 +166,58 @@
       display: block;
       margin-bottom: 8px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-main);
     }
 
     input {
       width: 100%;
-      padding: 14px;
-      background-color: #2a2a2a;
+      padding: 14px 16px;
+      background-color: var(--surface-soft);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
+      border-radius: 12px;
       color: var(--text-main);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     input:focus {
       border-color: var(--accent-gold);
+      background-color: var(--card-bg);
     }
 
     .btn {
       width: 100%;
-      padding: 15px;
+      padding: 14px 18px;
       background-color: var(--accent-gold);
-      color: #000;
+      color: var(--accent-gold-text);
       border: none;
-      border-radius: 10px;
-      font-size: 1rem;
+      border-radius: 999px;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.12s ease;
     }
 
     .btn:hover {
       background-color: var(--accent-gold-hover);
     }
 
+    .btn:active {
+      transform: scale(0.99);
+    }
+
     .btn-secondary {
-      background-color: transparent;
+      background-color: var(--card-bg);
       color: var(--text-main);
       border: 1px solid var(--border-color);
       margin-top: 10px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .btn-secondary:hover {
-      background-color: #282828;
+      background-color: var(--surface-soft);
     }
 
     .preset-row {
@@ -181,21 +228,21 @@
     }
 
     .preset-btn {
-      padding: 12px;
-      background-color: #262626;
+      padding: 11px 14px;
+      background-color: var(--surface-soft);
       border: 1px solid var(--border-color);
       color: var(--text-main);
-      border-radius: 10px;
-      font-size: 0.95rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .preset-btn.selected {
-      background-color: rgba(197, 160, 89, 0.2);
+      background-color: var(--accent-gold);
       border-color: var(--accent-gold);
-      color: var(--accent-gold);
+      color: var(--accent-gold-text);
     }
 
     .custom-goal-row {
@@ -206,14 +253,14 @@
 
     .custom-goal-row input {
       flex: 1;
-      padding: 12px;
-      font-size: 1rem;
+      padding: 12px 14px;
+      font-size: 0.98rem;
       margin-bottom: 0;
     }
 
     .custom-goal-row .btn {
       width: auto;
-      padding: 12px 18px;
+      padding: 12px 20px;
     }
 
     .stamps-grid {
@@ -234,13 +281,14 @@
       font-size: 0.95rem;
       font-weight: 700;
       color: var(--text-muted);
+      background-color: var(--surface-soft);
     }
 
     .stamp.active {
       border-style: solid;
-      border-color: var(--accent-gold);
-      background-color: rgba(197, 160, 89, 0.18);
-      color: var(--accent-gold);
+      border-color: var(--brand-highlight);
+      background-color: rgba(180, 83, 9, 0.12);
+      color: var(--brand-highlight);
     }
 
     .stamp.active::after {
@@ -252,13 +300,13 @@
 
     .stamp.gift-stamp {
       border-style: solid;
-      border-color: var(--accent-gold);
+      border-color: var(--brand-highlight);
     }
 
     .stamp.gift-ready {
-      background-color: var(--accent-gold);
-      color: #000;
-      border-color: var(--accent-gold);
+      background-color: var(--brand-highlight);
+      color: #ffffff;
+      border-color: var(--brand-highlight);
     }
 
     .customer-info {
@@ -277,29 +325,29 @@
     }
 
     .contact-avatar {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background-color: rgba(197, 160, 89, 0.18);
-      border: 1px solid var(--accent-gold);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-color);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       flex-shrink: 0;
     }
 
     .customer-phone {
       font-size: 0.95rem;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .status-text {
       text-align: center;
       font-size: 1rem;
       font-weight: 700;
-      color: var(--accent-gold);
+      color: var(--brand-highlight);
       margin-bottom: 8px;
     }
 
@@ -308,7 +356,7 @@
       border: 1px solid var(--success-border);
       color: var(--success-text);
       padding: 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       text-align: center;
       margin-bottom: 16px;
       font-weight: 700;
@@ -352,37 +400,63 @@
     .section-title {
       font-size: 0.95rem;
       font-weight: 700;
-      color: var(--accent-gold);
+      color: var(--text-main);
     }
 
     .toggle-pill-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
       border: 1px solid var(--border-color);
-      background-color: #262626;
+      background-color: var(--surface-soft);
       color: var(--text-main);
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.2s ease;
     }
 
     .toggle-pill-btn:hover {
       border-color: var(--accent-gold);
     }
 
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .theme-option-btn {
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-soft);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-option-btn.selected {
+      background-color: var(--accent-gold);
+      color: var(--accent-gold-text);
+      border-color: var(--accent-gold);
+    }
+
     .visits-log {
       margin-top: 14px;
-      background-color: #171717;
+      background-color: var(--surface-soft);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px;
     }
 
     .visits-log-title {
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--accent-gold);
+      color: var(--text-main);
       margin-bottom: 8px;
     }
 
@@ -402,7 +476,7 @@
       justify-content: space-between;
       gap: 8px;
       padding-bottom: 6px;
-      border-bottom: 1px dashed #2b2b2b;
+      border-bottom: 1px dashed var(--border-color);
     }
 
     .visits-log-item:last-child {
@@ -420,9 +494,9 @@
     }
 
     .client-item-card {
-      background-color: #171717;
+      background-color: var(--surface-soft);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px;
     }
 
@@ -443,15 +517,15 @@
     }
 
     .contact-avatar-sm {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background-color: rgba(197, 160, 89, 0.16);
-      border: 1px solid var(--accent-gold);
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       flex-shrink: 0;
     }
 
@@ -469,14 +543,15 @@
 
     .mini-btn {
       flex: 1;
-      padding: 8px 10px;
-      border-radius: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       border: 1px solid var(--border-color);
-      background-color: #252525;
+      background-color: var(--card-bg);
       color: var(--text-main);
+      transition: all 0.2s ease;
     }
 
     .mini-btn:hover {
@@ -484,12 +559,12 @@
     }
 
     .mini-btn.delete {
-      border-color: rgba(239, 83, 80, 0.5);
-      color: #ff8a80;
+      border-color: rgba(220, 38, 38, 0.4);
+      color: var(--danger-color);
     }
 
     .mini-btn.delete:hover {
-      background-color: rgba(239, 83, 80, 0.16);
+      background-color: rgba(220, 38, 38, 0.1);
     }
 
     .edit-inline-box {
@@ -499,9 +574,10 @@
     }
 
     .edit-inline-box input {
-      padding: 10px;
+      padding: 10px 12px;
       font-size: 0.92rem;
       margin-bottom: 8px;
+      background-color: var(--card-bg);
     }
 
     .hidden {
@@ -514,10 +590,10 @@
   <div class="container">
     <header>
       <div class="logo">
-        <span>Urban Cut</span>
+        <span>Urban <span class="logo-accent">Cut</span></span>
         <span class="scissor-trigger" id="scissor-salon-trigger" title="Accès Salon">✂</span>
       </div>
-      <div class="subtitle" id="header-subtitle">5 visites = 1 cadeau</div>
+      <div class="subtitle" id="header-subtitle">10 visites = 1 cadeau</div>
     </header>
 
     <div class="nav-tabs hidden" id="nav-tabs-bar">
@@ -566,7 +642,7 @@
           🎁 Cadeau disponible ! Vous avez atteint l'objectif de visites.
         </div>
 
-        <div class="status-text" id="card-progress">5 visites restantes pour le cadeau</div>
+        <div class="status-text" id="card-progress">10 visites restantes pour le cadeau</div>
 
         <div class="stamps-grid" id="stamps-container"></div>
 
@@ -627,6 +703,21 @@
 
         <div class="section-box">
           <div class="section-header-row">
+            <div class="section-title">Thème (Couleur de fond)</div>
+            <button type="button" class="toggle-pill-btn" onclick="toggleSectionBox('theme-content-box')">Afficher / Masquer</button>
+          </div>
+          <div id="theme-content-box" class="hidden">
+            <div class="theme-grid">
+              <button type="button" class="theme-option-btn selected" id="theme-white" onclick="setThemeMode('white')">Blanc pur</button>
+              <button type="button" class="theme-option-btn" id="theme-soft-gray" onclick="setThemeMode('soft-gray')">Gris clair</button>
+              <button type="button" class="theme-option-btn" id="theme-warm-ivory" onclick="setThemeMode('warm-ivory')">Ivoire doux</button>
+              <button type="button" class="theme-option-btn" id="theme-dark" onclick="setThemeMode('dark')">Sombre VIP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-header-row">
             <div class="section-title" id="goal-label">Objectif cadeau actuel : 10 visites</div>
             <button type="button" class="toggle-pill-btn" onclick="toggleSectionBox('goal-content-box')">Afficher / Masquer</button>
           </div>
@@ -664,10 +755,31 @@
     const DB_URL = 'https://urbancut-75ae3-default-rtdb.europe-west1.firebasedatabase.app';
 
     let rewardGoal = parseInt(localStorage.getItem('urbancut_reward_goal'), 10) || 10;
+    let themeMode = localStorage.getItem('urbancut_theme_mode') || 'white';
     let customers = JSON.parse(localStorage.getItem('urbancut_customers_v2')) || {};
     let currentCustomerPhone = null;
     let editingPhoneKey = null;
     let salonUnlocked = false;
+
+    function applyThemeUI(mode) {
+      const validModes = ['white', 'soft-gray', 'warm-ivory', 'dark'];
+      themeMode = validModes.includes(mode) ? mode : 'white';
+      document.body.classList.remove('theme-soft-gray', 'theme-warm-ivory', 'theme-dark');
+      if (themeMode !== 'white') {
+        document.body.classList.add(`theme-${themeMode}`);
+      }
+      validModes.forEach((m) => {
+        const btn = document.getElementById(`theme-${m}`);
+        if (btn) {
+          btn.classList.toggle('selected', m === themeMode);
+        }
+      });
+    }
+
+    async function setThemeMode(mode) {
+      applyThemeUI(mode);
+      await saveToCloud();
+    }
 
     function openSalonAccess() {
       document.getElementById('nav-tabs-bar').classList.remove('hidden');
@@ -690,16 +802,32 @@
       const trigger = document.getElementById('scissor-salon-trigger');
       if (!trigger) return;
       let pressTimer = null;
+      let tapCount = 0;
+      let tapTimer = null;
 
       const startPress = () => {
         clearTimeout(pressTimer);
         pressTimer = setTimeout(() => {
           openSalonAccess();
-        }, 700);
+        }, 650);
       };
 
       const cancelPress = () => {
         clearTimeout(pressTimer);
+      };
+
+      const handleTap = (e) => {
+        e.preventDefault();
+        tapCount += 1;
+        clearTimeout(tapTimer);
+        if (tapCount >= 3) {
+          tapCount = 0;
+          openSalonAccess();
+          return;
+        }
+        tapTimer = setTimeout(() => {
+          tapCount = 0;
+        }, 800);
       };
 
       trigger.addEventListener('mousedown', startPress);
@@ -708,6 +836,13 @@
       trigger.addEventListener('touchstart', startPress, { passive: true });
       trigger.addEventListener('touchend', cancelPress);
       trigger.addEventListener('touchcancel', cancelPress);
+      trigger.addEventListener('click', handleTap);
+
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#salon') {
+          openSalonAccess();
+        }
+      });
 
       if (window.location.hash === '#salon') {
         openSalonAccess();
@@ -788,6 +923,11 @@
               localStorage.setItem('urbancut_reward_goal', String(rewardGoal));
             }
           }
+          if (data.themeMode) {
+            themeMode = data.themeMode;
+            localStorage.setItem('urbancut_theme_mode', themeMode);
+            applyThemeUI(themeMode);
+          }
           updateGoalUI(false);
           if (!document.getElementById('clients-directory').classList.contains('hidden')) {
             renderClientsDirectory();
@@ -799,6 +939,7 @@
     async function saveToCloud() {
       localStorage.setItem('urbancut_customers_v2', JSON.stringify(customers));
       localStorage.setItem('urbancut_reward_goal', String(rewardGoal));
+      localStorage.setItem('urbancut_theme_mode', themeMode);
       if (!DB_URL || DB_URL.includes('YOUR-PROJECT-ID')) return;
       try {
         await fetch(`${DB_URL}/urbancut.json`, {
@@ -806,6 +947,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             rewardGoal: rewardGoal,
+            themeMode: themeMode,
             customers: customers
           })
         });
@@ -1217,6 +1359,7 @@
     function exportBackup() {
       const payload = {
         rewardGoal: rewardGoal,
+        themeMode: themeMode,
         customers: customers
       };
       const dataStr = JSON.stringify(payload, null, 2);
@@ -1250,6 +1393,10 @@
             if (parsed.rewardGoal) {
               rewardGoal = parseInt(parsed.rewardGoal, 10) || rewardGoal;
             }
+            if (parsed.themeMode) {
+              themeMode = parsed.themeMode;
+              applyThemeUI(themeMode);
+            }
           } else {
             customers = parsed;
           }
@@ -1268,6 +1415,7 @@
       event.target.value = '';
     }
 
+    applyThemeUI(themeMode);
     updateGoalUI(false);
     syncFromCloud();
   </script>
