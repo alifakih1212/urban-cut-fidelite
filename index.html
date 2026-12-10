@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Urban Cut Barber - Fidélité</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg-color: #f8fafc;
@@ -399,12 +400,24 @@
       background-color: var(--success-bg);
       border: 1px solid var(--success-border);
       color: var(--success-text);
-      padding: 14px;
+      padding: 13px;
       border-radius: 12px;
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
+    }
+
+    .almost-gift-banner {
+      background-color: var(--booking-bg);
+      border: 1px solid var(--booking-border);
+      color: var(--booking-text);
+      padding: 11px 13px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
     }
 
     .nearby-banner {
@@ -420,11 +433,20 @@
       line-height: 1.4;
     }
 
-    .nearby-status-note {
+    .nearby-status-note,
+    .install-guide-box {
       text-align: center;
       font-size: 0.84rem;
       color: var(--text-muted);
       margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    .install-guide-box {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 12px;
     }
 
     .helper-box {
@@ -445,6 +467,47 @@
       flex-direction: column;
       gap: 8px;
       margin-top: 16px;
+    }
+
+    .note-box {
+      margin-top: 14px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .note-box input {
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      background-color: var(--card-bg);
+      margin-bottom: 8px;
+    }
+
+    .qr-panel-box {
+      margin-top: 12px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    #qrcode-canvas-holder {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      margin: 8px auto;
+    }
+
+    .qr-link-preview {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      margin-top: 6px;
     }
 
     .section-box {
@@ -713,6 +776,10 @@
           🎁 Cadeau disponible ! Vous avez atteint l'objectif de visites.
         </div>
 
+        <div id="almost-gift-msg" class="almost-gift-banner hidden">
+          ✨ Plus qu'une seule coupe avant votre cadeau !
+        </div>
+
         <div class="status-text" id="card-progress">10 visites restantes pour le cadeau</div>
 
         <div class="stamps-grid" id="stamps-container"></div>
@@ -730,6 +797,14 @@
         <a class="btn-planity" href="https://www.planity.com/urban-cut-barber-44300-nantes" target="_blank" rel="noopener noreferrer">
           📅 Prendre rendez-vous (Planity)
         </a>
+
+        <button type="button" class="btn btn-secondary" onclick="toggleInstallGuide()">
+          📲 Ajouter à l'écran d'accueil
+        </button>
+        <div id="install-guide-box" class="install-guide-box hidden">
+          Sur iPhone (Safari) : appuyez sur <strong>Partager</strong> puis <strong>Sur l'écran d'accueil</strong>.<br>
+          Sur Android (Chrome) : appuyez sur <strong>⋮</strong> puis <strong>Ajouter à l'écran d'accueil</strong>.
+        </div>
 
         <button class="btn btn-secondary" onclick="resetClientView()">Terminer</button>
       </div>
@@ -760,6 +835,7 @@
               <span id="admin-card-name">--</span>
             </div>
             <div class="customer-phone" id="admin-card-visits">Visites : 0</div>
+            <div class="client-item-sub" id="admin-last-visit">Dernière visite : --</div>
           </div>
 
           <div class="admin-actions">
@@ -767,9 +843,29 @@
             <button class="btn btn-secondary" onclick="claimReward()">Offrir le cadeau</button>
           </div>
 
+          <div class="note-box">
+            <label for="admin-client-note" style="margin-bottom: 6px; font-size: 0.88rem;">Note coupe / dégradé (salon uniquement)</label>
+            <input type="text" id="admin-client-note" placeholder="Ex : Dégradé à blanc, barbe courte">
+            <button type="button" class="btn btn-secondary" style="margin-top: 0;" onclick="saveClientNote()">Enregistrer la note</button>
+          </div>
+
           <div class="visits-log">
             <div class="visits-log-title">Historique des visites (Date &amp; Heure)</div>
             <ul class="visits-log-list" id="admin-visits-list"></ul>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-header-row">
+            <div class="section-title">Partage QR Code du salon</div>
+            <button type="button" class="toggle-pill-btn" onclick="toggleQrPanel()">Afficher / Masquer QR</button>
+          </div>
+          <div id="qr-panel-box" class="qr-panel-box hidden">
+            <div class="client-item-sub">Scannez pour ouvrir la carte Urban Cut Barber</div>
+            <div id="qrcode-canvas-holder"></div>
+            <div class="qr-link-preview" id="qr-url-text"></div>
+            <button type="button" class="btn btn-secondary" onclick="shareSalonLink()">Partager le lien / QR</button>
+            <button type="button" class="btn btn-secondary" onclick="copySalonLink()">Copier le lien</button>
           </div>
         </div>
 
@@ -846,6 +942,80 @@
     let editingPhoneKey = null;
     let salonUnlocked = false;
     let geoWatchId = null;
+
+    function getShareUrl() {
+      return window.location.href.split('#')[0];
+    }
+
+    function renderSalonQrCode() {
+      const holder = document.getElementById('qrcode-canvas-holder');
+      const urlText = document.getElementById('qr-url-text');
+      const targetUrl = getShareUrl();
+      if (urlText) {
+        urlText.textContent = targetUrl;
+      }
+      if (!holder || typeof QRCode === 'undefined') return;
+      holder.innerHTML = '';
+      new QRCode(holder, {
+        text: targetUrl,
+        width: 168,
+        height: 168,
+        colorDark: '#0f172a',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function toggleQrPanel() {
+      const box = document.getElementById('qr-panel-box');
+      if (!box) return;
+      const opening = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      if (opening) {
+        renderSalonQrCode();
+      }
+    }
+
+    async function shareSalonLink() {
+      const targetUrl = getShareUrl();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Urban Cut Barber - Fidélité',
+            text: 'Carte fidélité Urban Cut Barber (196 Rte de Saint-Joseph, Nantes)',
+            url: targetUrl
+          });
+          return;
+        } catch (err) {}
+      }
+      copySalonLink();
+    }
+
+    async function copySalonLink() {
+      const targetUrl = getShareUrl();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(targetUrl);
+          alert('Lien copié dans le presse-papiers.');
+          return;
+        }
+      } catch (err) {}
+      prompt('Copiez le lien du salon :', targetUrl);
+    }
+
+    function toggleInstallGuide() {
+      const box = document.getElementById('install-guide-box');
+      if (box) {
+        box.classList.toggle('hidden');
+      }
+    }
+
+    function getLastVisitLabel(customer) {
+      const entries = normalizeVisitEntries(customer);
+      if (!entries.length) return 'Aucune visite enregistrée';
+      const last = entries[entries.length - 1];
+      return last && (last.full || last.date) ? (last.full || last.date) : 'Date non enregistrée';
+    }
 
     function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
       const R = 6371000;
@@ -1127,6 +1297,8 @@
           const remaining = Math.max(0, rewardGoal - customer.visits);
           document.getElementById('admin-card-name').textContent = customer.name;
           document.getElementById('admin-card-visits').textContent = `Visites : ${customer.visits} — Reste : ${remaining} (sur ${rewardGoal})`;
+          document.getElementById('admin-last-visit').textContent = `Dernière visite : ${getLastVisitLabel(customer)}`;
+          document.getElementById('admin-client-note').value = customer.salonNote || '';
           renderVisitsList('admin-visits-list', customer, true);
         }
       }
@@ -1202,7 +1374,8 @@
         name: name,
         phone: phone,
         visits: 0,
-        visitLogs: []
+        visitLogs: [],
+        salonNote: ''
       };
 
       await saveToCloud();
@@ -1222,8 +1395,10 @@
       const hasGift = customer.visits >= rewardGoal;
       const shownVisits = hasGift ? rewardGoal : customer.visits;
       const remainingVisits = Math.max(0, rewardGoal - shownVisits);
+      const isOneAway = !hasGift && remainingVisits === 1;
 
       document.getElementById('reward-msg').classList.toggle('hidden', !hasGift);
+      document.getElementById('almost-gift-msg').classList.toggle('hidden', !isOneAway);
 
       if (hasGift) {
         document.getElementById('card-progress').textContent = '0 visite restante — Cadeau prêt !';
@@ -1263,6 +1438,7 @@
       stopProximityWatch();
       document.getElementById('nearby-msg').classList.add('hidden');
       document.getElementById('nearby-status-note').classList.add('hidden');
+      document.getElementById('install-guide-box').classList.add('hidden');
       document.getElementById('client-start').classList.remove('hidden');
       document.getElementById('register-box').classList.add('hidden');
       document.getElementById('customer-card-view').classList.add('hidden');
@@ -1305,7 +1481,20 @@
       document.getElementById('admin-customer-details').classList.remove('hidden');
       document.getElementById('admin-card-name').textContent = customer.name;
       document.getElementById('admin-card-visits').textContent = `Visites : ${customer.visits} — Reste : ${remaining} (sur ${rewardGoal})`;
+      document.getElementById('admin-last-visit').textContent = `Dernière visite : ${getLastVisitLabel(customer)}`;
+      document.getElementById('admin-client-note').value = customer.salonNote || '';
       renderVisitsList('admin-visits-list', customer, true);
+    }
+
+    async function saveClientNote() {
+      if (!currentCustomerPhone || !customers[currentCustomerPhone]) return;
+      const noteVal = document.getElementById('admin-client-note').value.trim();
+      customers[currentCustomerPhone].salonNote = noteVal;
+      await saveToCloud();
+      alert('Note enregistrée.');
+      if (!document.getElementById('clients-directory').classList.contains('hidden')) {
+        renderClientsDirectory();
+      }
     }
 
     async function addVisit() {
@@ -1403,8 +1592,21 @@
         subDiv.className = 'client-item-sub';
         subDiv.textContent = `${phoneVal} • Visites : ${parseInt(client.visits, 10) || 0}`;
 
+        const lastDiv = document.createElement('div');
+        lastDiv.className = 'client-item-sub';
+        lastDiv.textContent = `Dernière visite : ${getLastVisitLabel(client)}`;
+
         infoDiv.appendChild(nameDiv);
         infoDiv.appendChild(subDiv);
+        infoDiv.appendChild(lastDiv);
+
+        if (client.salonNote) {
+          const noteDiv = document.createElement('div');
+          noteDiv.className = 'client-item-sub';
+          noteDiv.textContent = `Note : ${client.salonNote}`;
+          infoDiv.appendChild(noteDiv);
+        }
+
         top.appendChild(infoDiv);
         card.appendChild(top);
 
