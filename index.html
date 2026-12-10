@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>URBAN CUT BARBER - Fidélité</title>
+  <title>Urban Cut Barber - Fidélité</title>
   <style>
     :root {
       --bg-color: #f8fafc;
@@ -19,6 +19,9 @@
       --success-bg: rgba(22, 163, 74, 0.12);
       --success-border: #16a34a;
       --success-text: #15803d;
+      --nearby-bg: rgba(180, 83, 9, 0.1);
+      --nearby-border: #d97706;
+      --nearby-text: #92400e;
       --danger-color: #dc2626;
     }
 
@@ -50,6 +53,9 @@
       --success-bg: rgba(46, 125, 50, 0.22);
       --success-border: #4caf50;
       --success-text: #a5d6a7;
+      --nearby-bg: rgba(197, 160, 89, 0.18);
+      --nearby-border: #c5a059;
+      --nearby-text: #f3d28e;
     }
 
     * {
@@ -84,9 +90,9 @@
     }
 
     .logo {
-      font-size: 2.1rem;
+      font-size: 1.85rem;
       font-weight: 800;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       color: var(--text-main);
       text-transform: uppercase;
       display: inline-flex;
@@ -358,9 +364,29 @@
       padding: 14px;
       border-radius: 12px;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .nearby-banner {
+      background-color: var(--nearby-bg);
+      border: 1px solid var(--nearby-border);
+      color: var(--nearby-text);
+      padding: 13px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1.4;
+    }
+
+    .nearby-status-note {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 8px;
     }
 
     .helper-box {
@@ -590,7 +616,7 @@
   <div class="container">
     <header>
       <div class="logo">
-        <span>Urban <span class="logo-accent">CUT BARBER</span></span>
+        <span>Urban <span class="logo-accent">Cut Barber</span></span>
         <span class="scissor-trigger" id="scissor-salon-trigger" title="Accès Salon">✂</span>
       </div>
       <div class="subtitle" id="header-subtitle">10 visites = 1 cadeau</div>
@@ -611,7 +637,7 @@
         <button class="btn" onclick="searchCustomer()">Voir ma carte</button>
 
         <div class="helper-box">
-          <div class="helper-text">Première visite chez Urban Cut ?</div>
+          <div class="helper-text">Première visite chez Urban Cut Barber ?</div>
           <button class="btn btn-secondary" onclick="showRegisterForm()">Créer ma carte fidélité</button>
         </div>
       </div>
@@ -638,6 +664,10 @@
           <div class="customer-phone" id="card-phone">--</div>
         </div>
 
+        <div id="nearby-msg" class="nearby-banner hidden">
+          📍 Vous êtes à moins de 1 km d'Urban Cut Barber ! Passez rafraîchir votre coupe ✂
+        </div>
+
         <div id="reward-msg" class="reward-banner hidden">
           🎁 Cadeau disponible ! Vous avez atteint l'objectif de visites.
         </div>
@@ -650,6 +680,11 @@
           <div class="visits-log-title">Dates des visites</div>
           <ul class="visits-log-list" id="client-visits-list"></ul>
         </div>
+
+        <button type="button" class="btn btn-secondary" id="nearby-check-btn" onclick="checkSalonProximity()">
+          📍 Vérifier si je suis près du salon
+        </button>
+        <div id="nearby-status-note" class="nearby-status-note hidden"></div>
 
         <button class="btn btn-secondary" onclick="resetClientView()">Terminer</button>
       </div>
@@ -754,12 +789,90 @@
     const SALON_PIN = '3330';
     const DB_URL = 'https://urbancut-75ae3-default-rtdb.europe-west1.firebasedatabase.app';
 
+    // Coordonnées du salon : 196 Rte de Saint-Joseph, 44300 Nantes
+    const SALON_LAT = 47.2486502;
+    const SALON_LNG = -1.5299354;
+    const NEARBY_RADIUS_METERS = 1000;
+
     let rewardGoal = parseInt(localStorage.getItem('urbancut_reward_goal'), 10) || 10;
     let themeMode = localStorage.getItem('urbancut_theme_mode') || 'white';
     let customers = JSON.parse(localStorage.getItem('urbancut_customers_v2')) || {};
     let currentCustomerPhone = null;
     let editingPhoneKey = null;
     let salonUnlocked = false;
+    let geoWatchId = null;
+
+    function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.round(R * c);
+    }
+
+    function stopProximityWatch() {
+      if (geoWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(geoWatchId);
+        geoWatchId = null;
+      }
+    }
+
+    function updateProximityUI(position) {
+      const dist = calculateDistanceMeters(
+        position.coords.latitude,
+        position.coords.longitude,
+        SALON_LAT,
+        SALON_LNG
+      );
+      const banner = document.getElementById('nearby-msg');
+      const note = document.getElementById('nearby-status-note');
+
+      if (dist <= NEARBY_RADIUS_METERS) {
+        banner.textContent = `📍 Vous êtes à environ ${dist} m d'Urban Cut Barber ! Passez rafraîchir votre coupe ✂`;
+        banner.classList.remove('hidden');
+        note.textContent = `Détection de proximité active (${dist} m du salon).`;
+        note.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+        note.textContent = `Vous êtes à environ ${dist} m du salon (alerte sous ${NEARBY_RADIUS_METERS} m).`;
+        note.classList.remove('hidden');
+      }
+    }
+
+    function checkSalonProximity() {
+      const note = document.getElementById('nearby-status-note');
+      if (!navigator.geolocation) {
+        note.textContent = "La géolocalisation n'est pas prise en charge par ce navigateur.";
+        note.classList.remove('hidden');
+        return;
+      }
+
+      note.textContent = 'Vérification de votre distance avec le salon...';
+      note.classList.remove('hidden');
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          updateProximityUI(pos);
+          if (geoWatchId === null) {
+            geoWatchId = navigator.geolocation.watchPosition(
+              updateProximityUI,
+              () => {},
+              { enableHighAccuracy: false, maximumAge: 30000, timeout: 15000 }
+            );
+          }
+        },
+        () => {
+          note.textContent = "Autorisez l'accès à votre position pour recevoir l'alerte de proximité.";
+          note.classList.remove('hidden');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
 
     function applyThemeUI(mode) {
       const validModes = ['white', 'soft-gray', 'warm-ivory', 'dark'];
@@ -1102,6 +1215,9 @@
     }
 
     function resetClientView() {
+      stopProximityWatch();
+      document.getElementById('nearby-msg').classList.add('hidden');
+      document.getElementById('nearby-status-note').classList.add('hidden');
       document.getElementById('client-start').classList.remove('hidden');
       document.getElementById('register-box').classList.add('hidden');
       document.getElementById('customer-card-view').classList.add('hidden');
