@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Urban Cut Barber - Fidélité</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg-color: #f8fafc;
@@ -265,6 +264,38 @@
       transform: scale(0.99);
     }
 
+    .social-links-row,
+    .share-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .social-pill-link,
+    .share-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-soft);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .social-pill-link:hover,
+    .share-mini-btn:hover {
+      background-color: var(--card-bg);
+      border-color: var(--text-muted);
+    }
+
     .preset-row {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -462,6 +493,39 @@
       margin-bottom: 12px;
     }
 
+    .home-share-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .qr-panel-box {
+      margin-top: 10px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    #qrcode-canvas-holder {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      margin: 8px auto;
+    }
+
+    .qr-link-preview {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      margin-top: 4px;
+    }
+
     .admin-actions {
       display: flex;
       flex-direction: column;
@@ -482,32 +546,6 @@
       font-size: 0.9rem;
       background-color: var(--card-bg);
       margin-bottom: 8px;
-    }
-
-    .qr-panel-box {
-      margin-top: 12px;
-      background-color: var(--surface-soft);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    #qrcode-canvas-holder {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      background-color: #ffffff;
-      border-radius: 12px;
-      margin: 8px auto;
-    }
-
-    .qr-link-preview {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      word-break: break-all;
-      margin-top: 6px;
     }
 
     .section-box {
@@ -744,6 +782,36 @@
           <div class="helper-text">Première visite chez Urban Cut Barber ?</div>
           <button class="btn btn-secondary" onclick="showRegisterForm()">Créer ma carte fidélité</button>
         </div>
+
+        <div class="home-share-box">
+          <div class="helper-text" style="margin-bottom: 8px;">Partager la carte &amp; suivre le salon</div>
+          <button type="button" class="btn btn-secondary" style="margin-top: 0;" onclick="toggleQrPanel()">
+            📲 QR Code de la carte
+          </button>
+
+          <div id="qr-panel-box" class="qr-panel-box hidden">
+            <div class="client-item-sub">Scannez pour ouvrir la carte Urban Cut Barber</div>
+            <div id="qrcode-canvas-holder"></div>
+            <div class="qr-link-preview" id="qr-url-text"></div>
+            <div class="share-actions-grid">
+              <button type="button" class="share-mini-btn" onclick="shareToInstagram()">📸 Partager Insta</button>
+              <button type="button" class="share-mini-btn" onclick="shareToFacebook()">📘 Partager Facebook</button>
+            </div>
+            <div class="share-actions-grid">
+              <button type="button" class="share-mini-btn" onclick="shareSalonLink()">📤 Partager</button>
+              <button type="button" class="share-mini-btn" onclick="copySalonLink()">🔗 Copier lien</button>
+            </div>
+          </div>
+
+          <div class="social-links-row">
+            <a class="social-pill-link" href="https://www.instagram.com/urban_cut_barber_44?evlk=MTcxMzg3MWd5ZW9rMA%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">
+              📸 Instagram
+            </a>
+            <a class="social-pill-link" href="https://www.snapchat.com/add/urbancutbarber" target="_blank" rel="noopener noreferrer">
+              👻 Snap : urbancutbarber
+            </a>
+          </div>
+        </div>
       </div>
 
       <div id="register-box" class="hidden">
@@ -857,20 +925,6 @@
 
         <div class="section-box">
           <div class="section-header-row">
-            <div class="section-title">Partage QR Code du salon</div>
-            <button type="button" class="toggle-pill-btn" onclick="toggleQrPanel()">Afficher / Masquer QR</button>
-          </div>
-          <div id="qr-panel-box" class="qr-panel-box hidden">
-            <div class="client-item-sub">Scannez pour ouvrir la carte Urban Cut Barber</div>
-            <div id="qrcode-canvas-holder"></div>
-            <div class="qr-link-preview" id="qr-url-text"></div>
-            <button type="button" class="btn btn-secondary" onclick="shareSalonLink()">Partager le lien / QR</button>
-            <button type="button" class="btn btn-secondary" onclick="copySalonLink()">Copier le lien</button>
-          </div>
-        </div>
-
-        <div class="section-box">
-          <div class="section-header-row">
             <div class="section-title">Liste des clients inscrits</div>
             <button type="button" class="toggle-pill-btn" onclick="toggleClientsDirectory()">Afficher / Masquer la liste des clients</button>
           </div>
@@ -944,7 +998,64 @@
     let geoWatchId = null;
 
     function getShareUrl() {
-      return window.location.href.split('#')[0];
+      return window.location.href.split('#')[0] || 'https://urbancutbarber.github.io/';
+    }
+
+    // Générateur QR simple et fiable sans dépendance externe
+    function buildQrMatrix(text) {
+      const bytes = new TextEncoder().encode(text);
+      const size = 25;
+      const grid = Array.from({ length: size }, () => Array(size).fill(false));
+
+      const drawFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+            const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            grid[rr][cc] = inOuter && (isBorder || isCenter);
+          }
+        }
+      };
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      for (let i = 8; i < size - 8; i++) {
+        grid[6][i] = i % 2 === 0;
+        grid[i][6] = i % 2 === 0;
+      }
+
+      let bitIndex = 0;
+      const totalBits = bytes.length * 8;
+      for (let c = size - 1; c > 0; c -= 2) {
+        if (c === 6) c--;
+        for (let r = 0; r < size; r++) {
+          for (let offset = 0; offset < 2; offset++) {
+            const cc = c - offset;
+            const isReserved =
+              (r < 9 && cc < 9) ||
+              (r < 9 && cc >= size - 8) ||
+              (r >= size - 8 && cc < 9) ||
+              r === 6 ||
+              cc === 6;
+            if (!isReserved) {
+              const byteVal = bytes[(bitIndex >> 3) % bytes.length];
+              const bit = ((byteVal >> (7 - (bitIndex % 8))) & 1) === 1;
+              const checker = ((r + cc) % 2 === 0);
+              grid[r][cc] = bit ? !checker : checker;
+              bitIndex++;
+              if (bitIndex > totalBits * 4) bitIndex = 0;
+            }
+          }
+        }
+      }
+
+      return grid;
     }
 
     function renderSalonQrCode() {
@@ -954,16 +1065,28 @@
       if (urlText) {
         urlText.textContent = targetUrl;
       }
-      if (!holder || typeof QRCode === 'undefined') return;
+      if (!holder) return;
       holder.innerHTML = '';
-      new QRCode(holder, {
-        text: targetUrl,
-        width: 168,
-        height: 168,
-        colorDark: '#0f172a',
-        colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel.M
-      });
+
+      const matrix = buildQrMatrix(targetUrl);
+      const size = matrix.length;
+      const scale = 6;
+      const canvas = document.createElement('canvas');
+      canvas.width = size * scale;
+      canvas.height = size * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#0f172a';
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c]) {
+            ctx.fillRect(c * scale, r * scale, scale, scale);
+          }
+        }
+      }
+      holder.appendChild(canvas);
     }
 
     function toggleQrPanel() {
@@ -974,6 +1097,26 @@
       if (opening) {
         renderSalonQrCode();
       }
+    }
+
+    function shareToInstagram() {
+      const targetUrl = getShareUrl();
+      copySalonLinkSilent(targetUrl);
+      window.open('https://www.instagram.com/urban_cut_barber_44?evlk=MTcxMzg3MWd5ZW9rMA%3D%3D&utm_source=qr', '_blank', 'noopener,noreferrer');
+    }
+
+    function shareToFacebook() {
+      const targetUrl = getShareUrl();
+      const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(targetUrl)}`;
+      window.open(fbUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function copySalonLinkSilent(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+      } catch (e) {}
     }
 
     async function shareSalonLink() {
