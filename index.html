@@ -13,6 +13,10 @@
       --accent-gold-hover: #1e293b;
       --accent-gold-text: #ffffff;
       --brand-highlight: #b45309;
+      --booking-bg: rgba(180, 83, 9, 0.08);
+      --booking-border: rgba(180, 83, 9, 0.35);
+      --booking-text: #92400e;
+      --booking-hover-bg: rgba(180, 83, 9, 0.14);
       --text-main: #0f172a;
       --text-muted: #64748b;
       --border-color: #e2e8f0;
@@ -47,6 +51,10 @@
       --accent-gold-hover: #b38f48;
       --accent-gold-text: #000000;
       --brand-highlight: #c5a059;
+      --booking-bg: rgba(197, 160, 89, 0.12);
+      --booking-border: rgba(197, 160, 89, 0.4);
+      --booking-text: #f3d28e;
+      --booking-hover-bg: rgba(197, 160, 89, 0.2);
       --text-main: #f5f5f5;
       --text-muted: #b0b0b0;
       --border-color: #333333;
@@ -139,14 +147,14 @@
 
     .tab-btn {
       flex: 1;
-      padding: 13px;
+      padding: 10px 14px;
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       color: var(--text-muted);
       border-radius: 999px;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       transition: all 0.2s ease;
     }
 
@@ -178,12 +186,12 @@
 
     input {
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 15px;
       background-color: var(--surface-soft);
       border: 1px solid var(--border-color);
       border-radius: 12px;
       color: var(--text-main);
-      font-size: 1.02rem;
+      font-size: 1rem;
       outline: none;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
@@ -195,19 +203,20 @@
 
     .btn {
       width: 100%;
-      padding: 14px 18px;
+      padding: 10px 16px;
       background-color: var(--accent-gold);
       color: var(--accent-gold-text);
-      border: none;
+      border: 1px solid var(--accent-gold);
       border-radius: 999px;
-      font-size: 0.98rem;
-      font-weight: 800;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
       transition: background-color 0.2s ease, transform 0.12s ease;
     }
 
     .btn:hover {
       background-color: var(--accent-gold-hover);
+      border-color: var(--accent-gold-hover);
     }
 
     .btn:active {
@@ -215,15 +224,44 @@
     }
 
     .btn-secondary {
-      background-color: var(--card-bg);
+      background-color: var(--surface-soft);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      margin-top: 10px;
-      font-weight: 700;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
     .btn-secondary:hover {
-      background-color: var(--surface-soft);
+      background-color: var(--card-bg);
+      border-color: var(--text-muted);
+    }
+
+    .btn-planity {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 16px;
+      margin-top: 8px;
+      background-color: transparent;
+      color: var(--booking-text);
+      border: 1px solid var(--booking-border);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .btn-planity:hover {
+      background-color: var(--booking-hover-bg);
+    }
+
+    .btn-planity:active {
+      transform: scale(0.99);
     }
 
     .preset-row {
@@ -234,12 +272,12 @@
     }
 
     .preset-btn {
-      padding: 11px 14px;
+      padding: 9px 14px;
       background-color: var(--surface-soft);
       border: 1px solid var(--border-color);
       color: var(--text-main);
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -259,14 +297,14 @@
 
     .custom-goal-row input {
       flex: 1;
-      padding: 12px 14px;
-      font-size: 0.98rem;
+      padding: 10px 14px;
+      font-size: 0.95rem;
       margin-bottom: 0;
     }
 
     .custom-goal-row .btn {
       width: auto;
-      padding: 12px 20px;
+      padding: 10px 18px;
     }
 
     .stamps-grid {
@@ -405,7 +443,7 @@
     .admin-actions {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       margin-top: 16px;
     }
 
@@ -430,12 +468,12 @@
     }
 
     .toggle-pill-btn {
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border-color);
       background-color: var(--surface-soft);
       color: var(--text-main);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -454,12 +492,12 @@
     }
 
     .theme-option-btn {
-      padding: 11px 14px;
+      padding: 9px 14px;
       border-radius: 999px;
       border: 1px solid var(--border-color);
       background-color: var(--surface-soft);
       color: var(--text-main);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -569,9 +607,9 @@
 
     .mini-btn {
       flex: 1;
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       border: 1px solid var(--border-color);
@@ -600,8 +638,8 @@
     }
 
     .edit-inline-box input {
-      padding: 10px 12px;
-      font-size: 0.92rem;
+      padding: 9px 12px;
+      font-size: 0.9rem;
       margin-bottom: 8px;
       background-color: var(--card-bg);
     }
@@ -635,6 +673,9 @@
           <input type="tel" id="search-phone" placeholder="Ex : 0612345678">
         </div>
         <button class="btn" onclick="searchCustomer()">Voir ma carte</button>
+        <a class="btn-planity" href="https://www.planity.com/urban-cut-barber-44300-nantes" target="_blank" rel="noopener noreferrer">
+          📅 Prendre rendez-vous (Planity)
+        </a>
 
         <div class="helper-box">
           <div class="helper-text">Première visite chez Urban Cut Barber ?</div>
@@ -685,6 +726,10 @@
           📍 Vérifier si je suis près du salon
         </button>
         <div id="nearby-status-note" class="nearby-status-note hidden"></div>
+
+        <a class="btn-planity" href="https://www.planity.com/urban-cut-barber-44300-nantes" target="_blank" rel="noopener noreferrer">
+          📅 Prendre rendez-vous (Planity)
+        </a>
 
         <button class="btn btn-secondary" onclick="resetClientView()">Terminer</button>
       </div>
